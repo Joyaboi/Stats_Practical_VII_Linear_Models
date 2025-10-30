@@ -142,3 +142,31 @@ confint(IRunModel)
 #I would run through zombie land for sure. The're slower than humans regardless of moonlight
 
 ####Part C: Spiders####
+
+#####C1. Import the data and Run a model (no interactions this time) to find out if either species or sex have an influence on spider web width.#####
+SpiData <- read.csv("SpiderData.csv", stringsAsFactors = TRUE)
+head(SpiData)
+
+SpiModel <- lm(WebWidth ~ Species + Sex, data = SpiData)
+
+#####C2. Check your model meets the assumptions of a linear model. Then look at the summary and plot the raw data.#####
+par(mfrow = c(1,2))
+# Linearity of Parameters? Yeah, looks linear
+
+# Independence? Yeah good study
+
+#Homogeneity of Variance
+plot(SpiModel, which = 1)
+#It's consistent
+
+#Normality of Residuals
+plot(SpiModel, which=2)
+#Yup looks good
+
+summary(SpiModel)
+plot(SpiModel)
+
+
+#####C3. Calculate the confidence interval for each beta estimate using the code below. Then run confint(), do these match up?#####
+qt(p = 0.05/2, 26, lower.tail = FALSE)
+confint(SpiModel)
